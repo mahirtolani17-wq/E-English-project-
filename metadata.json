@@ -1,0 +1,6 @@
+{
+  "name": "Breaking the Domestic Sphere",
+  "description": "A Historical Timeline of the Women's Rights Movement",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

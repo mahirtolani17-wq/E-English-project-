@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking the Domestic Sphere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0e0e;
+            --bg-secondary: #1a1815;
+            --bg-card: #1e1c19;
+            --accent-gold: #c9956a;
+            --accent-rose: #b5727a;
+            --text-primary: #f2ede8;
+            --text-muted: #a09890;
+            --highlight: #e8c9a0;
+            --danger: #c0392b;
+            --nav-bg: rgba(15, 14, 14, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.3s ease, padding 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: var(--nav-bg);
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 149, 106, 0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .menu-btn {
+            display: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        /* Hero */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(201, 149, 106, 0.15) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background-image: radial-gradient(var(--accent-gold) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--highlight);
+            line-height: 1.2;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s forwards 1s;
+        }
+
+        .byline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-rose);
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.5s;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-down svg {
+            width: 24px;
+            height: 24px;
+            animation: bounce 2s infinite;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--highlight);
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 0 auto;
+        }
+
+        /* Introduction */
+        #introduction {
+            background-color: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .pull-quote {
+            font-size: 2rem;
+            font-style: italic;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .pull-quote::before, .pull-quote::after {
+            content: '"';
+            color: var(--accent-gold);
+            font-size: 4rem;
+            position: absolute;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .pull-quote::before { top: -20px; left: -30px; }
+        .pull-quote::after { bottom: -40px; right: -30px; }
+
+        .intro-body {
+            max-width: 700px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: rgba(201, 149, 106, 0.3);
+            top: 0; bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent-gold);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: background-color 0.3s ease;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after {
+            left: -8px;
+        }
+
+        .timeline-content {
+            padding: 0;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            position: relative;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .timeline-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: block;
+        }
+        
+        .timeline-text {
+            padding: 30px;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: rgba(201, 149, 106, 0.5);
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background-color: var(--bg-secondary);
+            color: var(--accent-gold);
+            padding: 5px 15px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-rose);
+            opacity: 0.5;
+        }
+
+        /* Key Women Grid */
+        #icons {
+            background-color: var(--bg-secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-top: 3px solid transparent;
+            transition: all 0.3s ease;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-top-color: var(--accent-gold);
+            background-color: rgba(30, 28, 25, 0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateY(-10px);
+        }
+
+        .card-name {
+            font-size: 1.5rem;
+            color: var(--highlight);
+            margin-bottom: 5px;
+        }
+
+        .card-era {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-rose);
+            margin-bottom: 20px;
+        }
+
+        .card-quote {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Movements */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+        }
+
+        .movement-col h3 {
+            font-size: 1.8rem;
+            color: var(--highlight);
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(201, 149, 106, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .movement-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .poster-card {
+            background-color: var(--bg-card);
+            border: 2px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .poster-card:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+        
+        .poster-card:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .poster-card:hover {
+            transform: scale(1.05) rotate(0);
+            border-color: var(--danger);
+            box-shadow: 0 0 20px rgba(192, 57, 43, 0.2);
+            z-index: 10;
+        }
+
+        .poster-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .poster-year {
+            color: var(--accent-rose);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Education */
+        #education {
+            background-color: var(--bg-secondary);
+        }
+        
+        .stat-container {
+            max-width: 800px;
+            margin: 60px auto 0;
+            text-align: center;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: var(--bg-primary);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--bg-primary), var(--accent-gold));
+            transition: width 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--highlight);
+        }
+
+        /* Legal Rights */
+        .horizontal-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto 100px;
+            padding: 0 20px;
+        }
+        
+        .horizontal-timeline::before {
+            content: '';
+            position: absolute;
+            height: 2px;
+            background-color: rgba(201, 149, 106, 0.3);
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            z-index: 0;
+        }
+        
+        .ht-item {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .ht-dot {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-primary);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        
+        .ht-item:hover .ht-dot {
+            background-color: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: scale(1.2);
+        }
+        
+        .ht-content {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: absolute;
+            top: 55px;
+            width: 160px;
+            pointer-events: none;
+            color: var(--text-muted);
+        }
+
+        .ht-content strong {
+            color: var(--highlight);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .ht-item:hover .ht-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Social Media */
+        #social {
+            background-color: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 900px) {
+            #social {
+                flex-direction: column;
+            }
+        }
+        
+        .phone-mockup {
+            width: 320px;
+            height: 600px;
+            border: 14px solid #222;
+            border-radius: 40px;
+            background-color: #000;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 25px;
+            background-color: #222;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .social-feed {
+            height: 100%;
+            overflow-y: auto;
+            padding: 50px 15px 20px;
+            scrollbar-width: none;
+        }
+        
+        .social-post {
+            background-color: #151515;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #333;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .social-post.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--accent-rose);
+        }
+        
+        .post-user {
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .hashtag {
+            color: #3498db;
+        }
+        
+        .social-text {
+            max-width: 500px;
+        }
+
+        /* Challenges */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .challenge-item {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .challenge-title {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .challenge-bar {
+            height: 4px;
+            background-color: rgba(192, 57, 43, 0.2);
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .challenge-bar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background-color: var(--danger);
+            width: 75%;
+        }
+
+        /* Reflection */
+        #reflection {
+            background-color: #12110f;
+            background-image: radial-gradient(circle, rgba(201, 149, 106, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 120px 5%;
+        }
+        
+        .journal-entry {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 60px 50px;
+            border: 1px solid rgba(201, 149, 106, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .journal-entry::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(201, 149, 106, 0.1);
+            pointer-events: none;
+        }
+        
+        .journal-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            line-height: 1.6;
+            color: var(--highlight);
+            text-align: center;
+        }
+
+        /* Bibliography & Footer */
+        #bibliography {
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .bib-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .bib-list li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .bib-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px 5% 40px;
+            background-color: var(--bg-secondary);
+        }
+        
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .footer-line {
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 0 auto 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            section {
+                padding: 60px 20px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            nav {
+                padding: 15px 20px;
+            }
+            nav.scrolled {
+                padding: 10px 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                height: 100vh;
+                width: 250px;
+                background-color: var(--nav-bg);
+                flex-direction: column;
+                padding: 80px 30px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .hero-title { font-size: 2.2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            
+            .pull-quote { font-size: 1.3rem; padding: 0 15px; margin-bottom: 30px; }
+            .pull-quote::before { top: -15px; left: -5px; font-size: 3rem; }
+            .pull-quote::after { bottom: -25px; right: -5px; font-size: 3rem; }
+
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 60px; padding-right: 0; }
+            .timeline-container.right { left: 0; }
+            .left::after, .right::after { left: 23px; }
+            .timeline-content { padding: 0; }
+            .timeline-text { padding: 25px 20px; }
+            .timeline-img { height: 180px; }
+            .timeline-icon { top: 20px; right: 20px; width: 20px; height: 20px; }
+            
+            .two-column { grid-template-columns: 1fr; gap: 40px; }
+            
+            .horizontal-timeline {
+                flex-direction: column;
+                align-items: flex-start;
+                margin: 40px auto;
+                padding: 0;
+            }
+            
+            .horizontal-timeline::before {
+                top: 0; bottom: 0; left: 20px; width: 2px; height: auto; margin-left: -1px;
+            }
+            
+            .ht-item {
+                flex-direction: row;
+                margin-bottom: 30px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .ht-dot {
+                width: 40px; height: 40px; margin-bottom: 0; flex-shrink: 0;
+            }
+
+            .ht-content {
+                position: static;
+                text-align: left;
+                padding-left: 20px;
+                opacity: 1;
+                transform: none;
+                width: auto;
+            }
+            
+            .journal-entry { padding: 40px 20px; }
+            .journal-text { font-size: 1.4rem; }
+            #reflection { padding: 60px 20px; }
+            
+            .phone-mockup { width: 100%; max-width: 320px; height: 500px; }
+            
+            .movement-cards { flex-direction: column; align-items: center; }
+            .poster-card { width: 100%; max-width: 260px; }
+            .poster-card:nth-child(odd) { transform: rotate(-1deg); }
+            .poster-card:nth-child(even) { transform: rotate(1deg); }
+            
+            .grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo"></div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#introduction">Intro</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#icons">Icons</a></li>
+            <li><a href="#movements">Movements</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#legal">Legal</a></li>
+            <li><a href="#social">Social</a></li>
+            <li><a href="#challenges">Challenges</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="hero" style="background-image: linear-gradient(rgba(15, 14, 14, 0.7), rgba(15, 14, 14, 0.9)), url('https://i.ibb.co/GQzVvSDF/Gemini-Generated-Image-4ik81l4ik81l4ik8.jpg'); background-size: cover; background-position: center;">
+        <div class="particles" id="particles"></div>
+        <h1 class="hero-title">Breaking the<br>Domestic Sphere</h1>
+        <h2 class="hero-subtitle">A Historical Timeline of the Women's Rights Movement</h2>
+        <div class="byline">An English Project</div>
+        
+        <a href="#introduction" class="scroll-down">
+            Scroll to Begin
+            <svg viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </a>
+    </section>
+
+    <section id="introduction">
+        <div class="fade-in-section">
+            <h2 class="pull-quote">"Women continue to challenge the cultural pattern of male dominance and patriarchy in order to achieve equality."</h2>
+            <p class="intro-body">Gender issues refer to social, cultural, economic, and political problems that arise due to the unequal treatment or perception of individuals based on their gender. These issues often stem from traditional beliefs, stereotypes, and power imbalances between men and women.</p>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Eras of Resistance</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/PvH6mj83/Gemini-Generated-Image-9ohapt9ohapt9oha.jpg" alt="17th Century" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">17th–18th Century</div>
+                        <h3 class="timeline-title serif">The Domestic Cage</h3>
+                        <p>Life for women in the 17th and 18th centuries was strictly defined by domestic roles. Girls were raised to be obedient, and formal education was largely denied to them. Once married, women lost their legal autonomy — they could not own property, make legal decisions, or seek a divorce.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/kVv6shTG/Gemini-Generated-Image-68isor68isor68is.jpg" alt="19th Century" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">19th Century</div>
+                        <h3 class="timeline-title serif">Cracks in the Cage</h3>
+                        <p>The Industrial Revolution and urbanization shifted traditional roles. Led by activists like Elizabeth Cady Stanton, Susan B. Anthony, and Emmeline Pankhurst, the movement focused on suffrage and legal reform, anchored by milestones like the Seneca Falls Convention.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/Y78RcMMw/Gemini-Generated-Image-crwexwcrwexwcrwe-copy.jpg" alt="Early 20th Century" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">Early 20th Century</div>
+                        <h3 class="timeline-title serif">Demanding the Vote</h3>
+                        <p>The fierce suffragette movement took hold globally. Through protests, hunger strikes, and lobbying, women secured monumental victories like the 19th Amendment in the USA (1920) and UK voting rights (1918), forever altering the political landscape.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/FkYWqSqZ/Gemini-Generated-Image-eccykxeccykxeccy.jpg" alt="World Wars Era" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">World Wars Era</div>
+                        <h3 class="timeline-title serif">Women at War</h3>
+                        <p>A monumental shift occurred with the relentless fight for voting rights. As men went to fight in WWI, women stepped into roles previously held by men, working as factory laborers, nurses, and administrators. Their vital contributions definitively proved their vast capabilities.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-container left">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/kVncYLxB/Gemini-Generated-Image-ia2sjaia2sjaia2s.jpg" alt="Mid-Late 20th Century" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">Mid–Late 20th Century</div>
+                        <h3 class="timeline-title serif">Second Wave Rising</h3>
+                        <p>Sparked by works like Betty Friedan's *The Feminine Mystique*, this era dealt with the workplace, sexuality, family, and reproductive rights. Key events included the Women's Strike for Equality in 1970 and grassroots efforts like the Chipko Movement in India.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-container right">
+                <div class="timeline-content">
+                    <img src="https://i.ibb.co/BVtYnwKR/Gemini-Generated-Image-jaj6yvjaj6yvjaj6.jpg" alt="21st Century" class="timeline-img">
+                    <svg class="timeline-icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    <div class="timeline-text">
+                        <div class="timeline-badge">21st Century</div>
+                        <h3 class="timeline-title serif">Agent of Change</h3>
+                        <p>Women in the 21st century have transformed from silent observers into powerful leaders, actively fighting global injustice. Movements like #MeToo ignited a worldwide reckoning against sexual harassment. Women are no longer simply demanding space — they are taking it, rewriting history, and redefining the future.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="icons">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Key Women Who Changed History</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-era">Education Pioneer</div>
+                <h3 class="card-name serif">Savitribai Phule</h3>
+                <p class="card-quote">"First female teacher in India, fought for girls' education in the 1800s."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Suffrage Leader</div>
+                <h3 class="card-name serif">Susan B. Anthony</h3>
+                <p class="card-quote">"Helped secure the 19th Amendment, championing voting rights in the USA."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Militant Suffragette</div>
+                <h3 class="card-name serif">Emmeline Pankhurst</h3>
+                <p class="card-quote">"Led UK Suffragettes with militant tactics, winning voting rights in 1918."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Legal Equality</div>
+                <h3 class="card-name serif">Elizabeth Cady Stanton</h3>
+                <p class="card-quote">"Seneca Falls Convention organizer and pioneer for legal equality."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Global Advocate</div>
+                <h3 class="card-name serif">Malala Yousafzai</h3>
+                <p class="card-quote">"Survived a Taliban attack to become a global advocate for girls' education."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Second Wave Feminism</div>
+                <h3 class="card-name serif">Betty Friedan</h3>
+                <p class="card-quote">"Wrote *The Feminine Mystique*, sparking the Second Wave Feminism explosion."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">STEM Icon</div>
+                <h3 class="card-name serif">Kalpana Chawla</h3>
+                <p class="card-quote">"Indian-American astronaut charting paths for women in space and science."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Political Leader</div>
+                <h3 class="card-name serif">Kamala Harris</h3>
+                <p class="card-quote">"First female Vice President of the United States of America."</p>
+            </div>
+            <div class="card">
+                <div class="card-era">Global Business</div>
+                <h3 class="card-name serif">Indra Nooyi</h3>
+                <p class="card-quote">"CEO of PepsiCo, demonstrating female excellence in corporate leadership."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="movements">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Movements & Protests</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="two-column fade-in-section">
+            <div class="movement-col">
+                <h3 class="serif">Suffrage Movement</h3>
+                <p style="color: var(--text-muted);">Spanning the 19th and early 20th centuries, this fundamental wave was defined by unyielding perseverance. Leaders organized marches, endured hunger strikes like Emmeline Pankhurst, and fundamentally altered democratic foundations to secure the 19th Amendment.</p>
+            </div>
+            <div class="movement-col">
+                <h3 class="serif">Second Wave Feminism</h3>
+                <p style="color: var(--text-muted);">Rising in the 1960s and 70s, it expanded the debate beyond voting to systemic sexism. Fueled by Betty Friedan and the formation of NOW, it climaxed in massive demonstrations like the 1970 Women's Strike for Equality.</p>
+            </div>
+        </div>
+        
+        <div class="movement-cards fade-in-section">
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/vxDwcy6F/Gemini-Generated-Image-k1agyak1agyak1ag.jpg'); background-size: cover;">
+                <div class="poster-title">Chipko Movement</div>
+                <div class="poster-year">India, 1970s</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Grassroots eco-feminism</p>
+            </div>
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/RpLgmQFw/Gemini-Generated-Image-ned068ned068ned0.jpg'); background-size: cover;">
+                <div class="poster-title">#MeToo</div>
+                <div class="poster-year">Global, 2017</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Reckoning against harassment</p>
+            </div>
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/FqKY3XFM/Gemini-Generated-Image-t3tvqot3tvqot3tv.jpg'); background-size: cover;">
+                <div class="poster-title">SlutWalk</div>
+                <div class="poster-year">Toronto, 2011</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Protesting victim-blaming</p>
+            </div>
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/qFFMZNJ8/Gemini-Generated-Image-wqs65awqs65awqs6.jpg'); background-size: cover;">
+                <div class="poster-title">Ni Una Menos</div>
+                <div class="poster-year">Latin America, 2015</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Fighting femicide</p>
+            </div>
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/Qvrv2bbw/Gemini-Generated-Image-xsqgsgxsqgsgxsqg.jpg'); background-size: cover;">
+                <div class="poster-title">Women's March</div>
+                <div class="poster-year">Global, 2017</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Historic worldwide protest</p>
+            </div>
+            <div class="poster-card" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://i.ibb.co/MyCvB61n/Gemini-Generated-Image-7jbx7g7jbx7g7jbx.jpg'); background-size: cover;">
+                <div class="poster-title">Pinjra Tod</div>
+                <div class="poster-year">India, 2015</div>
+                <p style="font-size: 0.8rem; color: #aaa;">Breaking hostel curfews</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Education & Workforce</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="two-column fade-in-section">
+            <div>
+                <h3 class="serif" style="color: var(--highlight); margin-bottom: 15px;">🎓 Fighting for Education</h3>
+                <p style="color: var(--text-muted);">From Savitribai Phule establishing the first schools for girls in India to Malala Yousafzai taking a bullet for the right to learn. Education has consistently been the ultimate catalyst for freedom, literacy groups, and rural schools.</p>
+            </div>
+            <div>
+                <h3 class="serif" style="color: var(--highlight); margin-bottom: 15px;">💼 Entering the Workforce</h3>
+                <p style="color: var(--text-muted);">Catalyzed by WWI labor needs and unions, women shattered the domestic sphere. The ongoing fight now targets the glass ceiling, flexible work, and maternity leave, led by figures like Indra Nooyi, Kiran Mazumdar-Shaw, and Kamala Harris.</p>
+            </div>
+        </div>
+        
+        <div class="stat-container fade-in-section" id="statContainer">
+            <div class="stat-text" id="statText">From 0% women in workforce (1800s) → to 40%+ today</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legal">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Legal Rights Timeline</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="horizontal-timeline fade-in-section">
+            <div class="ht-item">
+                <div class="ht-dot">1893</div>
+                <div class="ht-content"><strong>New Zealand</strong>First country to grant women's suffrage</div>
+            </div>
+            <div class="ht-item">
+                <div class="ht-dot">1902</div>
+                <div class="ht-content"><strong>Australia</strong>Grants voting rights</div>
+            </div>
+            <div class="ht-item">
+                <div class="ht-dot">1918</div>
+                <div class="ht-content"><strong>United Kingdom</strong>Limited voting rights achieved</div>
+            </div>
+            <div class="ht-item">
+                <div class="ht-dot">1920</div>
+                <div class="ht-content"><strong>United States</strong>19th Amendment ratified</div>
+            </div>
+            <div class="ht-item">
+                <div class="ht-dot">Late 20th</div>
+                <div class="ht-content"><strong>Global</strong>UN reforms, property, anti-discrimination laws</div>
+            </div>
+            <div class="ht-item">
+                <div class="ht-dot">21st C</div>
+                <div class="ht-content"><strong>Present</strong>Heads of state, ongoing wage gap fight</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social">
+        <div class="social-text fade-in-section">
+            <h2 class="section-title" style="text-align: left;">The Digital Revolution</h2>
+            <div class="divider" style="margin: 0 0 30px 0;"></div>
+            <p style="color: var(--text-muted);">Social media has given women a democratic, global voice. It allows for the rapid speed of viral campaigns and cross-border solidarity. A single hashtag can now topple powerful abusers and organize millions for a march within days, proving the internet is the new frontier for feminist activism.</p>
+        </div>
+        
+        <div class="phone-mockup fade-in-section">
+            <div class="social-feed" id="socialFeed">
+                <div class="social-post">
+                    <div class="post-header">
+                        <div class="avatar" style="background-color: #8e44ad;"></div>
+                        <div class="post-user">Tarana Burke</div>
+                    </div>
+                    <p>If you’ve been sexually harassed or assaulted write ‘me too’ as a reply to this tweet. <span class="hashtag">#MeToo</span></p>
+                </div>
+                <div class="social-post">
+                    <div class="post-header">
+                        <div class="avatar" style="background-color: var(--highlight);"></div>
+                        <div class="post-user">UN Women</div>
+                    </div>
+                    <p>Gender equality is not just a women's issue, it's a human rights issue. Stand with us. <span class="hashtag">#HeForShe</span></p>
+                </div>
+                <div class="social-post">
+                    <div class="post-header">
+                        <div class="avatar" style="background-color: #3498db;"></div>
+                        <div class="post-user">Malala Fund</div>
+                    </div>
+                    <p>Over 130 million girls are out of school today. We won't stop until every girl can learn and lead. <span class="hashtag">#EducateGirls</span></p>
+                </div>
+                <div class="social-post">
+                    <div class="post-header">
+                        <div class="avatar" style="background-color: #e67e22;"></div>
+                        <div class="post-user">Pinjra Tod</div>
+                    </div>
+                    <p>We declare that we will not be locked inside hostels! Our safety is not an excuse for our confinement. <span class="hashtag">#BreakTheLocks</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="challenges">
+        <div class="section-header fade-in-section">
+            <h2 class="section-title">Challenges We Still Face</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="challenge-grid fade-in-section">
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">The Gender Pay Gap</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">Globally, women still earn significantly less than men for work of equal value, severely impacting long-term economic independence.</p>
+                <div class="challenge-bar" style="--percent: 80%;"></div>
+            </div>
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">Underrepresentation</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">Despite progress, women remain severely underrepresented in global politics, corporate boards, and executive leadership.</p>
+                <div class="challenge-bar"></div>
+            </div>
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">Violence Against Women</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">Domestic violence, human trafficking, and sexual assault remain pervasive global epidemics affecting millions.</p>
+                <div class="challenge-bar"></div>
+            </div>
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">Online Harassment</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">The digital age has brought new forms of abuse, with women in public spaces disproportionately targeted by cyberbullying.</p>
+                <div class="challenge-bar"></div>
+            </div>
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">Healthcare Access</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">Reproductive rights, maternal mortality, and basic healthcare access remain restricted for millions of women worldwide.</p>
+                <div class="challenge-bar"></div>
+            </div>
+            <div class="challenge-item">
+                <h3 class="challenge-title serif">Period Poverty</h3>
+                <p style="font-size: 0.9rem; color: #a09890;">Particularly in rural areas, lack of access to menstrual products forces girls to miss school, continuing the cycle of inequality.</p>
+                <div class="challenge-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reflection">
+        <div class="journal-entry fade-in-section">
+            <div class="journal-text">
+                "By choosing this topic I have learned how much women have progressed through history. I understood that women were once highly suppressed and treated as secondary characters in the life of a man. However, after a long period of struggle, protests, and movements, women have gained many freedoms and rights. Women are not less than men; if given the same opportunities, women can be even better leaders and contributors to society."
+            </div>
+            <div style="text-align: right; margin-top: 30px; font-family: 'Caveat', cursive; color: var(--accent-rose); font-size: 1.5rem;">— My Understanding</div>
+        </div>
+    </section>
+
+    <section id="bibliography">
+        <div class="section-header fade-in-section" style="margin-bottom: 30px;">
+            <h3 class="serif" style="color: var(--text-muted);">Bibliography</h3>
+        </div>
+        <ul class="bib-list fade-in-section">
+            <li>Friedan, B. (1963). <i>The Feminine Mystique</i>. W.W. Norton & Company.</li>
+            <li>United Nations Women. (n.d.). <i>History of Women's Rights Timeline</i>. UN.org.</li>
+            <li>National Women's History Museum. (2020). <i>The Women's Rights Movement</i>.</li>
+            <li>Yousafzai, M. (2013). <i>I Am Malala: The Girl Who Stood Up for Education and Was Shot by the Taliban</i>. Little, Brown and Company.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <h2 class="footer-title">Breaking the Domestic Sphere</h2>
+        <p class="footer-subtitle">A Historical Timeline of the Women's Rights Movement</p>
+        <div class="footer-line"></div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Created as an English School Project</p>
+        <div style="margin-top: 20px; color: var(--accent-rose); font-size: 1.5rem;">♀</div>
+    </footer>
+
+    <script>
+        // Navbar Scrolled Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const links = document.querySelectorAll('.nav-links a');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for Animations (Fade in)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Add visible class specifically for timeline and grid cards
+                    if (entry.target.classList.contains('timeline-container') || entry.target.classList.contains('card')) {
+                        entry.target.classList.add('visible');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Target normal sections
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Target timeline containers specifically
+        document.querySelectorAll('.timeline-container').forEach(container => {
+            observer.observe(container);
+        });
+
+        // Target cards specifically
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Progress Bar Animation
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.getElementById('progressBar').style.width = '45%';
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        statObserver.observe(document.getElementById('statContainer'));
+
+        // Social Post Animations
+        const feedObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const posts = document.querySelectorAll('.social-post');
+                    posts.forEach((post, index) => {
+                        setTimeout(() => {
+                            post.classList.add('visible');
+                        }, index * 400); // staggering effect
+                    });
+                    feedObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        feedObserver.observe(document.querySelector('.phone-mockup'));
+    </script>
+</body>
+</html>
